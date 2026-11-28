@@ -65,6 +65,74 @@
       padding: 48px 24px;
       text-align: center;
     }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      perspective: 1100px;
+      background:
+        radial-gradient(ellipse at 50% 52%, rgba(255,255,255,.035), transparent 48%),
+        #000;
+    }
+    .hero h1 {
+      position: relative;
+      z-index: 3;
+      text-shadow: 0 10px 42px rgba(0,0,0,.9);
+    }
+    .hero-slate {
+      position: absolute;
+      z-index: 1;
+      width: min(57vw, 760px);
+      height: min(31vw, 390px);
+      min-height: 220px;
+      left: 50%;
+      top: 50%;
+      border: 1px solid rgba(255,255,255,.12);
+      background:
+        linear-gradient(145deg, rgba(34,34,34,.92), rgba(7,7,7,.98) 52%, #020202);
+      box-shadow:
+        0 42px 90px rgba(0,0,0,.9),
+        inset 0 1px 0 rgba(255,255,255,.12),
+        inset 0 -2px 0 rgba(255,255,255,.025);
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+    .hero-slate::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(255,255,255,.035);
+    }
+    .hero-slate-one {
+      transform: translate(-54%,-48%) rotateX(57deg) rotateZ(-13deg) translateZ(-55px);
+      animation: slate-drift-one 10s ease-in-out infinite alternate;
+    }
+    .hero-slate-two {
+      width: min(48vw, 640px);
+      height: min(26vw, 330px);
+      border-color: rgba(255,255,255,.08);
+      background: linear-gradient(135deg, #151515, #050505 60%, #010101);
+      box-shadow: 0 34px 80px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.09);
+      transform: translate(-44%,-53%) rotateX(57deg) rotateZ(13deg) translateZ(-105px);
+      animation: slate-drift-two 12s ease-in-out infinite alternate;
+    }
+    @keyframes slate-drift-one {
+      from { translate: 0 0; }
+      to { translate: 0 -12px; }
+    }
+    @keyframes slate-drift-two {
+      from { translate: 0 0; }
+      to { translate: 0 10px; }
+    }
+    @media (max-width: 600px) {
+      .hero-slate { width: 88vw; height: 48vw; min-height: 170px; }
+      .hero-slate-two { width: 76vw; height: 41vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slate-one, .hero-slate-two { animation: none; }
+    }
+
     .hero h1 {
       margin: 0;
       color: #ed2929;
@@ -748,6 +816,8 @@
   </header>
   <main>
     <section class="hero" aria-label="The Code Society">
+      <div class="hero-slate hero-slate-one" aria-hidden="true"></div>
+      <div class="hero-slate hero-slate-two" aria-hidden="true"></div>
       <h1>The Code Society</h1>
     </section>
     <section class="about" id="about">
