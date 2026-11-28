@@ -60,14 +60,28 @@
     }
     .hero {
       min-height: calc(100vh - 89px);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       display: grid;
       place-items: center;
       padding: 48px 24px;
       text-align: center;
+      background: #000;
     }
-
-
+    .letter-glitch-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: .82;
+      pointer-events: auto;
+    }
     .hero h1 {
+      position: relative;
+      z-index: 1;
       margin: 0;
       color: #ed2929;
       font-size: clamp(42px, 9vw, 112px);
@@ -75,6 +89,8 @@
       letter-spacing: -.075em;
       font-weight: 800;
       text-transform: uppercase;
+      text-shadow: 0 0 28px rgba(0,0,0,.9);
+      pointer-events: none;
     }
     .about {
       padding: clamp(88px, 12vw, 160px) clamp(24px, 12vw, 176px);
@@ -750,8 +766,7 @@
   </header>
   <main>
     <section class="hero" aria-label="The Code Society">
-      <div class="hero-slate hero-slate-one" aria-hidden="true"></div>
-      <div class="hero-slate hero-slate-two" aria-hidden="true"></div>
+      <canvas class="letter-glitch-canvas" id="hero-letter-glitch" aria-hidden="true"></canvas>
       <h1>The Code Society</h1>
     </section>
     <section class="about" id="about">
@@ -927,6 +942,114 @@
 
 
 
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('hero-letter-glitch');
+      if (!canvas) return;
+      const hero = canvas.closest('.hero');
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+
+      const colors = ['#f43f5e', '#6f1010'];
+      const glyphs = 'アァカサタナハマヤャラワン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*+-<>/';
+      const cellWidth = 17;
+      const cellHeight = 22;
+      let columns = 0;
+      let rows = 0;
+      let cells = [];
+      let width = 0;
+      let height = 0;
+      let frame = 0;
+      let animationId = 0;
+      let tear = null;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const randomGlyph = () => glyphs[Math.floor(Math.random() * glyphs.length)];
+      const makeCell = () => ({
+        char: randomGlyph(),
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: .12 + Math.random() * .5,
+        phase: Math.random() * Math.PI * 2
+      });
+
+      const resize = () => {
+        const rect = hero.getBoundingClientRect();
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        columns = Math.ceil(width / cellWidth) + 1;
+        rows = Math.ceil(height / cellHeight) + 1;
+        cells = Array.from({ length: columns * rows }, makeCell);
+      };
+
+      const draw = () => {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = 'rgba(0,0,0,.16)';
+        ctx.fillRect(0, 0, width, height);
+        ctx.font = '12px monospace';
+        ctx.textBaseline = 'middle';
+
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < columns; x++) {
+            const index = y * columns + x;
+            const cell = cells[index];
+            if (Math.random() < .5 * .5) cell.char = randomGlyph();
+            if (Math.random() < .012) {
+              cell.color = colors[Math.floor(Math.random() * colors.length)];
+              cell.alpha = .18 + Math.random() * .55;
+            }
+            const wave = (Math.sin(frame * .018 + cell.phase + x * .035) + 1) / 2;
+            const alpha = Math.min(.72, cell.alpha * (.45 + wave * .65));
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = cell.color;
+            ctx.fillText(cell.char, x * cellWidth, y * cellHeight);
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        if (tear && performance.now() < tear.until) {
+          const bandHeight = 54;
+          const offset = 18;
+          const top = Math.max(0, Math.min(height - bandHeight, tear.y - bandHeight / 2));
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, top, width, bandHeight);
+          ctx.clip();
+          ctx.drawImage(canvas, 0, 0, canvas.width, canvas.height, offset, 0, width, height);
+          ctx.fillStyle = 'rgba(244,63,94,.12)';
+          ctx.fillRect(0, top, width, bandHeight);
+          ctx.restore();
+        } else {
+          tear = null;
+        }
+
+        frame++;
+        animationId = window.requestAnimationFrame(draw);
+      };
+
+      canvas.addEventListener('click', event => {
+        const rect = canvas.getBoundingClientRect();
+        tear = { y: event.clientY - rect.top, until: performance.now() + 420 };
+      });
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(resize).observe(hero);
+      } else {
+        window.addEventListener('resize', resize);
+      }
+      resize();
+      draw();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cancelAnimationFrame(animationId);
+        else if (!animationId || document.visibilityState === 'visible') draw();
+      });
+    })();
+  </script>
 
 <script>
     (() => {
