@@ -119,7 +119,7 @@ Please keep pull requests focused, provide clear descriptions and avoid committi
 
 For general questions, partnerships or sponsorship enquiries, contact:
 
-**thecodesocietyofficial@gmail.com**
+**thecodesocietyoffical@gmail.com**
 
 Follow our updates on [LinkedIn](https://www.linkedin.com/company/the-code-society-global/) and join the [Discord community](https://discord.gg/PMTh2PA7k).
 
