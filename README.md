@@ -9,7 +9,7 @@ We address the **experience paradox**: entry-level opportunities often ask for p
 🌐 **Website:** https://thecodesociety.vercel.app/  
 💼 **LinkedIn:** https://www.linkedin.com/company/the-code-society-global/  
 💬 **Discord:** https://discord.gg/PMTh2PA7k  
-📧 **Contact:** thecodesocietyofficial@gmail.com
+📧 **Contact:** thecodesocietyoffical@gmail.com
 
 ---
 
