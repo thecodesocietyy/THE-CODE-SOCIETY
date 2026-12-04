@@ -284,7 +284,7 @@
           const name = escapeHTML(entry.name || 'Unnamed');
           const sub = escapeHTML(entry[settings.secondaryKey] || '');
           const metrics = settings.metrics.map(([label, key]) => '<td class="' + (key === 'points' ? 'score' : '') + '">' + escapeHTML(Number(entry[key] || 0).toLocaleString()) + '</td>').join('');
-          return '<tr><td class="rank-cell">#' + String(rank).padStart(2, '0') + '</td><td><div class="person-cell"><span class="avatar">' + escapeHTML(initials(entry.name)) + '</span><div><div class="person-name">' + name + '</div><div class="person-sub">' + sub + '</div></div></div></td><td>' + sub + '</td>' + metrics + '</tr>';
+          return '<tr><td class="rank-cell">#' + String(rank).padStart(2, '0') + '</td><td><div class="person-cell"><span class="avatar">' + escapeHTML(initials(entry.name)) + '</span><div class="person-name">' + name + '</div></div></td><td>' + sub + '</td>' + metrics + '</tr>';
         }).join('');
       }
 
