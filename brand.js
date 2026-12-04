@@ -1,12 +1,12 @@
 (() => {
-  const LOGO_PATH = '/assets/aistudio/TCS_LOGO_a1053890.jpg';
+  const LOGO_PATH = '/assets/tcs-logo.webp';
 
   // Ensure favicon points to the official unmodified logo
   const existingIcon = document.querySelector('link[rel="icon"]');
   if (!existingIcon) {
     const icon = document.createElement('link');
     icon.rel = 'icon';
-    icon.type = 'image/jpeg';
+    icon.type = 'image/webp';
     icon.href = LOGO_PATH;
     document.head.appendChild(icon);
   }

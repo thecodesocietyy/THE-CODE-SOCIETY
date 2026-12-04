@@ -749,6 +749,7 @@
     @keyframes loader-sweep { from { transform: translateX(-110%); } to { transform: translateX(360%); } }
     @media (prefers-reduced-motion: reduce) { .loader-line { animation-duration: 2.5s; } }
   </style>
+  <link rel="icon" type="image/webp" href="/assets/tcs-logo.webp">
 </head>
 <body>
   <div class="page-loader" id="page-loader" aria-label="Loading page">
@@ -757,7 +758,7 @@
   </div>
 
   <header class="site-header" id="top">
-    <a class="brand" href="/" aria-label="The Code Society home">The Code Society</a>
+    <a class="brand" href="/" aria-label="The Code Society home" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="38" height="38" style="width:38px;height:38px;object-fit:cover;border-radius:50%"><span>The Code Society</span></a>
     <nav class="navigation" aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="projects.html">Projects</a>
@@ -908,8 +909,7 @@
     <footer class="site-footer" id="footer">
       <div class="footer-main">
         <div class="footer-brand-block">
-          <a class="footer-brand" href="#" aria-label="The Code Society home">
-            <span class="footer-brand-name">THE CODE<br>SOCIETY<span>.</span></span>
+          <a class="footer-brand" href="#" aria-label="The Code Society home" style="display:flex;align-items:center;gap:12px"><img src="/assets/tcs-logo.webp" alt="" width="48" height="48" style="width:48px;height:48px;object-fit:cover;border-radius:50%"><span class="footer-brand-name">THE CODE<br>SOCIETY<span>.</span></span>
           </a>
           <p class="footer-motto">Turning students into contributors.<br>Turning contributions into experience.</p>
           <a class="footer-email" href="mailto:thecodesocietyoffical@gmail.com">thecodesocietyoffical@gmail.com <span aria-hidden="true">↗</span></a>
