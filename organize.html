@@ -9,7 +9,7 @@
   <link rel="icon" type="image/webp" href="/assets/tcs-logo.webp">
 </head>
 <body>
-<header class="site-header"><a class="brand" href="/" aria-label="The Code Society home" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="38" height="38" style="width:38px;height:38px;object-fit:cover;border-radius:50%"><span>The Code Society</span></a><nav class="navigation" aria-label="Main navigation"><a href="/#about">About</a><a href="/projects.html">Projects</a><a class="register" href="/#roles">Register Now</a></nav></header>
+<header class="site-header"><a class="brand" href="/" aria-label="The Code Society home" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="38" height="38" style="width:38px;height:38px;object-fit:cover;border-radius:0"><span>The Code Society</span></a><nav class="navigation" aria-label="Main navigation"><a href="/#about">About</a><a href="/projects.html">Projects</a><a class="register" href="/#roles">Register Now</a></nav></header>
 <main class="page">
 <p class="eyebrow">THE CODE SOCIETY / ORGANIZING TEAM</p>
 <h1>Help us <span>build what’s next.</span></h1>
@@ -35,7 +35,7 @@
 </form>
 </section>
 </main>
-<footer class="site-footer" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="30" height="30" style="width:30px;height:30px;object-fit:cover;border-radius:50%"><span>© 2026 The Code Society. Built by the community.</span><a href="/">BACK TO HOME ↑</a></footer>
+<footer class="site-footer" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="30" height="30" style="width:30px;height:30px;object-fit:cover;border-radius:0"><span>© 2026 The Code Society. Built by the community.</span><a href="/">BACK TO HOME ↑</a></footer>
 <script>
 const form=document.getElementById('organizer-form'),button=document.getElementById('submit-button'),status=document.getElementById('form-status');
 form.addEventListener('submit',event=>{const file=document.getElementById('resume').files[0];if(file&&file.size>8*1024*1024){event.preventDefault();status.textContent='Your resume is larger than 8 MB. Please upload a smaller file.';status.className='status error';return;}button.disabled=true;button.textContent='SENDING APPLICATION…';});
