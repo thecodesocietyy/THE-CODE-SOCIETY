@@ -8,7 +8,7 @@ We address the **experience paradox**: entry-level opportunities often ask for p
 
 🌐 **Website:** https://thecodesociety.vercel.app/  
 💼 **LinkedIn:** https://www.linkedin.com/company/the-code-society-global/  
-💬 **Discord:** https://discord.gg/PMTh2PA7k  
+💬 **Discord:** https://discord.com/channels/1578061391926141072/1578214852151869502  
 📧 **Contact:** thecodesocietyoffical@gmail.com
 
 ---
@@ -81,7 +81,7 @@ Project-specific instructions take precedence. Not every issue or pull request i
 
 Our Discord server is the main community space for announcements, introductions, questions, project discussions and role-specific coordination.
 
-Join here: https://discord.gg/PMTh2PA7k
+Join here: https://discord.com/channels/1578061391926141072/1578214852151869502
 
 Please:
 - Be respectful and constructive.
@@ -121,7 +121,7 @@ For general questions, partnerships or sponsorship enquiries, contact:
 
 **thecodesocietyoffical@gmail.com**
 
-Follow our updates on [LinkedIn](https://www.linkedin.com/company/the-code-society-global/) and join the [Discord community](https://discord.gg/PMTh2PA7k).
+Follow our updates on [LinkedIn](https://www.linkedin.com/company/the-code-society-global/) and join the [Discord community](https://discord.com/channels/1578061391926141072/1578214852151869502).
 
 ---
 
