@@ -7,6 +7,7 @@ The Code Society is a student-led open-source initiative designed to help studen
 We address the **experience paradox**: entry-level opportunities often ask for prior experience, while students need opportunities to build that experience in the first place. Through structured open-source programs, project teams, mentors and community support, we help students move from learning concepts to contributing to collaborative software projects.
 
 🌐 **Website:** https://www.thecodesociety.in/
+
 💼 **LinkedIn:** https://www.linkedin.com/company/the-code-society-global/  
 💬 **Discord:** https://discord.com/channels/1578061391926141072/1578214852151869502  
 📧 **Contact:** thecodesocietyoffical@gmail.com
