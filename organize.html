@@ -15,10 +15,7 @@
       <a href="/#about">About</a>
       <a href="/programs.html">Programs</a>
       <a href="/leaderboard.html">Leaderboard</a>
-      <a href="/team.html">Our Team</a>
-      <a href="/join.html">Join</a>
-      <a href="/careers.html">Careers</a>
-      <a class="register" href="/join.html">Join Now</a>
+      <a class="register" href="/#roles">Join Now</a>
     </nav></header>
 <main class="page">
 <p class="eyebrow">THE CODE SOCIETY / ORGANIZING TEAM</p>
@@ -45,7 +42,16 @@
 </form>
 </section>
 </main>
-<footer class="site-footer" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="30" height="30" style="width:30px;height:30px;object-fit:cover;border-radius:0"><span>© 2026 The Code Society. Built by the community.</span><a href="/">BACK TO HOME ↑</a></footer>
+<footer class="site-footer" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="30" height="30" style="width:30px;height:30px;object-fit:cover;border-radius:0"><span>© 2026 The Code Society. Built by the community.</span><a href="/">BACK TO HOME ↑</a><nav class="site-footer-nav" aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px">
+      <a href="/#about">About</a>
+      <a href="/programs.html">Programs</a>
+      <a href="/leaderboard.html">Leaderboard</a>
+      <a href="/team.html">Our Team</a>
+      <a href="/join.html">Join</a>
+      <a href="/careers.html">Careers</a>
+      <a href="/volunteer.html">Volunteer</a>
+      <a href="/sponsor.html">Sponsor</a>
+    </nav></footer>
 <script>
 const form=document.getElementById('organizer-form'),button=document.getElementById('submit-button'),status=document.getElementById('form-status');
 form.addEventListener('submit',event=>{const file=document.getElementById('resume').files[0];if(file&&file.size>8*1024*1024){event.preventDefault();status.textContent='Your resume is larger than 8 MB. Please upload a smaller file.';status.className='status error';return;}button.disabled=true;button.textContent='SENDING APPLICATION…';});
