@@ -191,11 +191,12 @@
     }
     .about-quote-card {
       position: relative;
-      min-height: 330px;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(26px, 3.5vw, 44px);
+      justify-content: flex-start;
+      gap: clamp(18px, 2.2vw, 28px);
+      padding: clamp(24px, 3vw, 36px);
       overflow: hidden;
       background: linear-gradient(145deg, #151010, #080808 72%);
       border: 1px solid rgba(237,41,41,.38);
@@ -219,8 +220,8 @@
     .about-quote {
       position: relative;
       z-index: 1;
-      max-width: 390px;
-      margin: 30px 0;
+      max-width: 100%;
+      margin: 0;
       color: #fff;
       font-size: clamp(25px, 2.8vw, 36px);
       line-height: 1.12;
@@ -256,7 +257,7 @@
     .about-copy p { margin: 0 0 18px; }
     @media (max-width: 760px) {
       .about-content { grid-template-columns: 1fr; gap: 28px; margin-top: 34px; }
-      .about-quote-card { min-height: 260px; }
+      .about-quote-card { min-height: 0; gap: 18px; }
     }
     .about-note {
       display: inline-block;
@@ -867,7 +868,7 @@
           <p><strong>Summer of Code Society (SOCS)</strong> is the summer season of open-source contributions run under The Code Society.</p>
           <p>Both seasons are initiatives of The Code Society—not separate organizations. Program announcements, participation details, and updates are published through our official channels.</p>
         </div>
-        <aside class="about-quote-card" aria-label="The Code Society seasonal programs">
+        <aside class="about-quote-card programs-quote-card" aria-label="The Code Society seasonal programs">
           <span class="about-quote-mark" aria-hidden="true">↗</span>
           <p class="about-quote">Winter of Code Society <em>WOCS</em></p>
           <p class="about-quote">Summer of Code Society <em>SOCS</em></p>
