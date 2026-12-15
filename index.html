@@ -20,10 +20,22 @@
         "@type": "Organization",
         "@id": "https://thecodesociety.in/#organization",
         "name": "The Code Society",
+        "alternateName": [
+          "WOCS",
+          "Winter of Code Society",
+          "SOCS",
+          "Summer of Code Society"
+        ],
         "url": "https://thecodesociety.in/",
-        "description": "The Code Society is a student-focused open-source community that helps students gain practical experience through collaboration and real project contributions.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thecodesociety.in/assets/tcs-logo.webp"
+        },
+        "description": "The Code Society is a student-focused open-source community that helps students gain practical experience through collaboration and real project contributions. It runs Winter of Code Society (WOCS) and Summer of Code Society (SOCS), its seasonal open-source programs.",
         "sameAs": [
-          "https://www.linkedin.com/company/the-code-society-global/"
+          "https://www.linkedin.com/company/the-code-society-global/",
+          "https://github.com/thecodesocietyy",
+          "https://discord.gg/PMTh2PA7k"
         ]
       },
       {
@@ -32,6 +44,22 @@
         "url": "https://thecodesociety.in/",
         "name": "The Code Society",
         "publisher": {
+          "@id": "https://thecodesociety.in/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://thecodesociety.in/#webpage",
+        "url": "https://thecodesociety.in/",
+        "name": "The Code Society | Open-Source Programs for Students",
+        "isPartOf": {
+          "@id": "https://thecodesociety.in/#website"
+        },
+        "about": {
+          "@id": "https://thecodesociety.in/#organization"
+        },
+        "mainEntity": {
           "@id": "https://thecodesociety.in/#organization"
         },
         "inLanguage": "en"
