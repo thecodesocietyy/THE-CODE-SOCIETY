@@ -9,6 +9,30 @@
 </style>
   <link rel="icon" type="image/webp" href="/assets/tcs-logo.webp">
   <link rel="canonical" href="https://thecodesociety.in/team.html">
+<style id="mobile-footer-shared">
+.mobile-home-footer{display:none}
+@media(max-width:720px){
+ body > footer:not(.mobile-home-footer){display:none!important}
+ .mobile-home-footer{display:block!important;padding:58px 24px 18px;background:#050505;border-top:1px solid rgba(255,255,255,.14);color:#fff;font-family:Arial,Helvetica,sans-serif}
+ .mobile-footer-main{width:min(100%,1320px);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:38px 28px;padding-bottom:38px}
+ .mobile-footer-brand{grid-column:1/-1;min-width:0}
+ .mobile-footer-brand>a:first-child{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+ .mobile-footer-brand>a:first-child img{width:48px;height:48px;object-fit:cover;border-radius:0}
+ .mobile-footer-brand>a:first-child>span{font-size:17px;line-height:.95;font-weight:900;letter-spacing:-.055em}
+ .mobile-footer-dot,.mobile-footer-email span,.mobile-footer-column>p{color:#ed2929}
+ .mobile-footer-brand p{margin:25px 0 24px;color:rgba(255,255,255,.58);font-size:14px;line-height:1.8}
+ .mobile-footer-email{display:inline-flex;gap:10px;align-items:center;max-width:100%;overflow-wrap:anywhere;padding-bottom:7px;border-bottom:1px solid rgba(237,41,41,.7);color:#fff;font-size:12px;text-decoration:none}
+ .mobile-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-width:0}
+ .mobile-footer-column>p{margin:3px 0 10px;font:10px/1.4 monospace;letter-spacing:.2em}
+ .mobile-footer-column a{color:rgba(255,255,255,.68);font-size:13px;text-decoration:none}
+ .mobile-footer-socials a{width:100%;display:flex;justify-content:space-between;gap:12px}
+ .mobile-footer-socials a span{color:#ed2929}
+ .mobile-footer-bottom{width:min(100%,1320px);margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:18px 0;border-top:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.42);font:10px/1.5 monospace;letter-spacing:.04em}
+ .mobile-footer-bottom a{color:rgba(255,255,255,.62);text-decoration:none}
+}
+@media(max-width:420px){.mobile-footer-main{grid-template-columns:1fr;gap:34px}.mobile-footer-brand{grid-column:auto}}
+@media(min-width:721px){.mobile-home-footer{display:none!important}}
+</style>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="/" aria-label="The Code Society home" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="38" height="38" style="width:38px;height:38px;object-fit:cover;border-radius:0"><span>The Code Society</span></a><nav class="navigation" aria-label="Main navigation">
@@ -31,6 +55,19 @@
 
 <section class="team-section" aria-labelledby="marketing-ops-title"><div class="section-top"><span class="section-number">04</span><h2 id="marketing-ops-title">Marketing &amp; Business Operations</h2></div><article class="person"><p class="person-role">Marketing &amp; Business Operations</p><h3 class="person-name">Victor Issac</h3><a class="person-link" href="https://www.linkedin.com/in/victor-isaac-chintha-9b3b153a1/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></article></section>
 </main>
+
+<footer class="mobile-home-footer" aria-label="The Code Society footer">
+  <div class="mobile-footer-main">
+    <div class="mobile-footer-brand">
+      <a href="/" aria-label="The Code Society home"><img src="/assets/tcs-logo.webp" alt="" width="48" height="48"><span>THE CODE<br>SOCIETY<span class="mobile-footer-dot">.</span></span></a>
+      <p>Turning students into contributors.<br>Turning contributions into experience.</p>
+      <a class="mobile-footer-email" href="mailto:thecodesociety.in@gmail.com">thecodesociety.in@gmail.com <span>↗</span></a>
+    </div>
+    <div class="mobile-footer-column"><p>EXPLORE</p><a href="/#about">About</a><a href="/programs.html">Programs</a><a href="/leaderboard.html">Leaderboard</a><a href="/team.html">Our Team</a><a href="/join.html">Join</a><a href="/careers.html">Careers</a><a href="/volunteer.html">Volunteer</a><a href="/sponsor.html">Sponsor</a></div>
+    <div class="mobile-footer-column mobile-footer-socials"><p>FOLLOW THE BUILD</p><a href="https://www.linkedin.com/company/the-code-society-global/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a href="https://discord.gg/PMTh2PA7k" target="_blank" rel="noopener noreferrer">Discord <span>↗</span></a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a><a href="https://x.com/" target="_blank" rel="noopener noreferrer">X / Twitter <span>↗</span></a></div>
+  </div>
+  <div class="mobile-footer-bottom"><span>© 2026 The Code Society. Built by the community.</span><a href="#top">BACK TO TOP ↑</a></div>
+</footer>
 <footer class="site-footer" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="30" height="30" style="width:30px;height:30px;object-fit:cover;border-radius:0"><span>© 2026 The Code Society. Built by the community.</span><a href="/">BACK TO HOME ↑</a><nav class="site-footer-nav" aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px">
       <a href="/#about">About</a>
       <a href="/programs.html">Programs</a>
