@@ -835,6 +835,10 @@
     @media (prefers-reduced-motion: reduce) { .loader-line { animation-duration: 2.5s; } }
   </style>
   <link rel="icon" type="image/webp" href="/assets/tcs-logo.webp">
+<style id="mobile-layout-fixes">
+@media(max-width:760px){#programs .about-content{grid-template-columns:minmax(0,1fr);align-items:stretch;gap:28px}#programs .programs-quote-card{width:100%;max-width:480px;justify-self:stretch}}
+@media(max-width:600px){.timeline-scroll{display:flex;flex-direction:column;gap:18px;padding:8px 0 12px 26px}.timeline-scroll::before{left:7px;right:auto;width:2px;transform:none;background-size:auto}.timeline-step{width:100%;min-height:0;padding:22px 20px}.timeline-step:nth-child(n){align-self:stretch}.timeline-step:nth-child(n)::before{left:-19px;right:auto;top:28px;width:19px;height:1px}.timeline-step:nth-child(n)::after{left:-26px;right:auto;top:22px}}
+</style>
 </head>
 <body>
   <div class="page-loader" id="page-loader" aria-label="Loading page">
