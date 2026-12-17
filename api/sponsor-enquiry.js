@@ -42,11 +42,10 @@ export default async function handler(req, res) {
   const sponsorshipType = field(body.sponsorshipType, 100);
   const otherDetails = field(body.otherDetails, 3000);
   const extra = field(body.extra, 3000);
-  const consent = field(body.consent, 5);
 
   const validPhone = !phone || /^\+?[0-9 ()-]{7,40}$/.test(phone);
   if (name === null || email === null || phone === null || sponsorType === null ||
-      sponsorshipType === null || otherDetails === null || extra === null || consent !== 'yes' ||
+      sponsorshipType === null || otherDetails === null || extra === null ||
       !name || name.length < 2 || !email || !EMAIL_RE.test(email) || !validPhone ||
       !['Individual sponsorship', 'Company sponsorship'].includes(sponsorType) ||
       !['Financial contribution / cash sponsorship', 'Provide company services or products free to winners', 'Something else'].includes(sponsorshipType) ||
