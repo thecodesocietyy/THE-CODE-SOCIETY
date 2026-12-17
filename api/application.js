@@ -148,19 +148,25 @@ export default async function handler(req, res) {
       .join('');
     const html = `<h2>${escapeHtml(subject)}</h2><p>Submitted through the official The Code Society website form.</p><table cellpadding="8" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#ddd">${rows}</table>`;
 
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(15000),
-      body: JSON.stringify({
-        from: process.env.RESEND_FROM_EMAIL || 'The Code Society <onboarding@resend.dev>',
-        to: [INBOX],
-        subject,
-        reply_to: email,
-        html,
-        attachments: [{ filename, content: buffer.toString('base64') }]
-      })
-    });
+    let response;
+    try {
+      response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({
+          from: process.env.RESEND_FROM_EMAIL || 'The Code Society <onboarding@resend.dev>',
+          to: [INBOX],
+          subject,
+          reply_to: email,
+          html,
+          attachments: [{ filename, content: buffer.toString('base64') }]
+        })
+      });
+    } catch {
+      console.error('Application email delivery failed.');
+      return reply(res, 502, 'We could not submit your application. Please try again later.');
+    }
     if (!response.ok) {
       console.error('Application email provider returned a non-success status.');
       return reply(res, 502, 'We could not submit your application. Please try again later.');
