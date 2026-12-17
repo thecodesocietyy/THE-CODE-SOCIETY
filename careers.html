@@ -110,10 +110,8 @@
           </div>
         </aside>
 
-        <form class="form-card" action="https://formsubmit.co/thecodesociety.in@gmail.com" method="POST" enctype="multipart/form-data">
-          <input type="hidden" name="_subject" value="New application — The Code Society">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="thank-you.html">
+        <form id="careers-form" class="form-card" action="/api/application" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="formType" value="careers">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
           <div class="form-card-header">
@@ -130,6 +128,11 @@
             <div class="field">
               <label for="last">Last name <span class="required-star">*</span></label>
               <input id="last" name="Last name" autocomplete="family-name" placeholder="Your last name" required>
+            </div>
+
+            <div class="field field-full">
+              <label for="email">Email address <span class="required-star">*</span></label>
+              <input id="email" type="email" name="Applicant email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
             </div>
 
             <div class="field">
@@ -176,7 +179,7 @@
               <div id="resume-dropzone" class="file-dropzone">
                 <input id="resume" type="file" name="attachment" accept="application/pdf,.pdf" required>
                 <p id="resume-drop-title" class="file-dropzone-title">Select or drop your PDF resume</p>
-                <p class="file-dropzone-sub">PDF format only · Maximum file size: 10 MB</p>
+                <p class="file-dropzone-sub">PDF format only · Maximum file size: 3 MB</p>
               </div>
               <div id="resume-feedback" class="file-feedback" role="status" aria-live="polite"></div>
             </div>
@@ -212,10 +215,14 @@
             </div>
           </div>
 
+          <div class="field field-full" style="margin-top:20px">
+            <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.7"><input type="checkbox" name="dataConsent" value="yes" required style="margin-top:5px;flex:0 0 auto"> I have read the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>. I consent to The Code Society using my application information and resume and sharing them with relevant companies, sponsors and programme partners for recruitment, assessment, talent discovery and related opportunities.</label>
+          </div>
           <div class="form-submit-row">
             <button class="btn btn-monotone-elevated" type="submit">Submit application <span class="text-action-arrow" aria-hidden="true">↗</span></button>
-            <p class="form-privacy">Your application and attached resume will be sent directly to The Code Society recruitment inbox.</p>
+            <p class="form-privacy">Your application will be reviewed by The Code Society and may be shared with relevant opportunity partners as described in the Privacy Policy.</p>
           </div>
+          <p id="application-status" class="form-privacy" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -273,5 +280,18 @@
       </div>
     </div>
   </footer>
+<script>
+(() => {
+  const form=document.getElementById("careers-form"); if(!form) return;
+  const button=form.querySelector('button[type="submit"]'); const status=document.getElementById("application-status");
+  form.addEventListener("submit",async event=>{
+    event.preventDefault(); if(!form.reportValidity()) return;
+    const file=form.querySelector('input[type="file"]').files[0];
+    if(!file || file.size>3*1024*1024){status.textContent="Attach one PDF resume no larger than 3 MB.";return;}
+    button.disabled=true; status.textContent="Submitting securely…";
+    try{const response=await fetch(form.action,{method:"POST",body:new FormData(form)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||"Submission failed.");form.reset();status.textContent="Application received. The Code Society team will review it and contact you if there is a relevant next step.";}catch(error){status.textContent=error.message||"We could not submit your application. Please try again.";button.disabled=false;}
+  });
+})();
+</script>
 </body>
 </html>
