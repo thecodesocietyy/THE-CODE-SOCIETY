@@ -481,6 +481,26 @@
       letter-spacing: -.07em;
     }
     .timeline-heading h2 span { color: #ed2929; }
+    .current-program-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin: -18px 0 30px;
+      padding: 13px 16px;
+      border: 1px solid rgba(237,41,41,.38);
+      background: rgba(237,41,41,.06);
+      color: rgba(255,255,255,.72);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .current-program-note strong { color: #fff; }
+    .current-program-note .current-label {
+      color: #ed2929;
+      font: 10px/1.4 monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
     .timeline-hint {
       margin: 0 0 4px;
       color: rgba(255,255,255,.48);
@@ -926,8 +946,8 @@
       <div class="about-content">
         <div class="about-copy">
           <p>The Code Society runs seasonal open-source programs that give students opportunities to learn by contributing, collaborate with other developers, and build practical experience.</p>
-          <p><strong>Winter of Code Society (WOCS)</strong> is the winter season of open-source contributions run under The Code Society.</p>
-          <p><strong>Summer of Code Society (SOCS)</strong> is the summer season of open-source contributions run under The Code Society.</p>
+          <p><strong>Winter of Code Society (WOCS)</strong> is the winter season of open-source contributions run under The Code Society. Each edition runs for 60 days.</p>
+          <p><strong>Summer of Code Society (SOCS)</strong> is the summer season of open-source contributions run under The Code Society. Each edition also runs for 60 days.</p>
           <p>Both seasons are initiatives of The Code Society—not separate organizations. Program announcements, participation details, and updates are published through our official channels.</p>
         </div>
         <aside class="about-quote-card programs-quote-card" aria-label="The Code Society seasonal programs">
@@ -985,6 +1005,14 @@
             <h2 id="timeline-title">From first signup to <span>shipped work.</span></h2>
           </div>
           <p class="timeline-hint">SCROLL TO EXPLORE &nbsp; →</p>
+        </div>
+        <div class="current-program-note" role="note" aria-label="Current program">
+          <span class="current-label">Current program</span>
+          <span><strong>Winter of Code Society (WoCS) 2026–27</strong> · 60-day season</span>
+          <span>15 Dec 2026 – Registrations open</span>
+          <span>28 Dec 2026 – Program starts</span>
+          <span>26 Feb 2027 – Program concludes</span>
+          <span>Winners: first week of March · Certificates & rewards: by end of March</span>
         </div>
         <div class="timeline-scroll" tabindex="0" aria-label="Winter of Code Society 2026–27 program timeline">
           <article class="timeline-step">
