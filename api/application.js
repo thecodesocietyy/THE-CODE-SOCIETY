@@ -97,12 +97,6 @@ export default async function handler(req, res) {
     return reply(res, 405, 'Method not allowed.');
   }
 
-  const rate = await enforceRateLimit(req, 'application', { limit: 3, windowSeconds: 900 });
-  if (!rate.allowed) {
-    res.setHeader('Retry-After', '900');
-    return reply(res, 429, 'Too many submissions. Please try again in 15 minutes.');
-  }
-
   if (!process.env.RESEND_API_KEY) return reply(res, 503, 'Applications are temporarily unavailable. Please try again later.');
 
   const form = formidable({
@@ -134,6 +128,13 @@ export default async function handler(req, res) {
     const fileError = validateFile(file, type);
     if (fileError) return reply(res, 400, fileError);
     if (!await hasValidSignature(file)) return reply(res, 400, 'The uploaded file does not match its file type.');
+
+    // Only count structurally valid applications; invalid fields and files do not consume attempts.
+    const rate = await enforceRateLimit(req, 'application', { limit: 3, windowSeconds: 900 });
+    if (!rate.allowed) {
+      res.setHeader('Retry-After', '900');
+      return reply(res, 429, 'Too many submissions. Please try again in 15 minutes.');
+    }
 
     const buffer = await readFile(file.filepath);
     const filename = file.originalFilename.replace(/[^a-zA-Z0-9._ ()-]/g, '_').slice(0, 100);
