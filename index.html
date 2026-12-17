@@ -161,6 +161,42 @@
       text-shadow: 0 0 28px rgba(0,0,0,.9);
       pointer-events: none;
     }
+    .hero-actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: clamp(30px, 5vw, 56px);
+    }
+    .hero-action {
+      min-height: 68px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px clamp(28px, 4vw, 52px);
+      border: 1px solid #ed2929;
+      color: #fff;
+      background: #ed2929;
+      text-decoration: none;
+      font-size: clamp(17px, 2vw, 22px);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .hero-action:hover { transform: translateY(-3px); background: #c91f1f; border-color: #c91f1f; }
+    .hero-action-secondary { background: rgba(0,0,0,.72); border-color: rgba(255,255,255,.55); }
+    .hero-action-secondary:hover { background: #171717; border-color: #ed2929; }
+    .hero-action-arrow { font-size: 1.15em; line-height: 1; }
+    @media (max-width: 560px) {
+      .hero-actions { width: min(100%, 390px); flex-direction: column; gap: 12px; margin-top: 30px; }
+      .hero-action { width: 100%; min-height: 60px; }
+    }
+
     .about {
       padding: clamp(88px, 12vw, 160px) clamp(24px, 12vw, 176px);
       border-top: 1px solid rgba(255,255,255,.12);
@@ -861,6 +897,10 @@
     <section class="hero" aria-label="The Code Society">
       <canvas class="letter-glitch-canvas" id="hero-letter-glitch" aria-hidden="true"></canvas>
       <h1>The Code Society</h1>
+      <div class="hero-actions" aria-label="Explore and support The Code Society">
+        <a class="hero-action" href="#roles">Apply Now <span class="hero-action-arrow" aria-hidden="true">↘</span></a>
+        <a class="hero-action hero-action-secondary" href="https://www.thecodesociety.in/sponsor">Sponsor Us <span class="hero-action-arrow" aria-hidden="true">↗</span></a>
+      </div>
     </section>
     <section class="about" id="about">
       <p class="about-kicker">01 / About us</p>
