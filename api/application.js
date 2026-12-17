@@ -1,6 +1,6 @@
 import formidable from 'formidable';
 import { readFile, unlink } from 'node:fs/promises';
-import { enforceRateLimit } from './_lib/rate-limit.js';
+import { enforceRateLimit } from '../lib/rate-limit.js';
 
 export const config = { api: { bodyParser: false } };
 
