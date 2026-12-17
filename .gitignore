@@ -24,6 +24,12 @@ dist/
 build/
 .next/
 out/
+public/*.html
+public/*.js
+public/*.css
+public/*.xml
+public/*.txt
+public/node_modules/
 
 # Operating system / editor files
 .DS_Store
