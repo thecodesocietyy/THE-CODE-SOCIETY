@@ -167,8 +167,20 @@ export default async function handler(req, res) {
       return reply(res, 502, 'We could not submit your application. Please try again later.');
     }
     if (!response.ok) {
-      console.error('Application email provider returned a non-success status.');
-      return reply(res, 502, 'We could not submit your application. Please try again later.');
+      let providerError = {};
+      try { providerError = await response.json(); } catch {}
+      const providerMessage = String(providerError.message || providerError.error || 'Unknown email provider error').slice(0, 300);
+      const providerName = String(providerError.name || providerError.code || 'unknown').slice(0, 100);
+      console.error('Application email provider rejected the message:', JSON.stringify({
+        status: response.status,
+        name: providerName,
+        message: providerMessage
+      }));
+      const lowerMessage = providerMessage.toLowerCase();
+      if (lowerMessage.includes('verified') || lowerMessage.includes('domain') || lowerMessage.includes('testing')) {
+        return reply(res, 502, 'The application email sender is not fully configured. Please contact thecodesociety.in@gmail.com while we resolve this.');
+      }
+      return reply(res, 502, 'The application email service could not accept the submission. Please contact thecodesociety.in@gmail.com and try again later.');
     }
     return res.status(200).json({ ok: true });
   } catch (error) {
