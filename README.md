@@ -83,6 +83,7 @@ Our community is built on collaboration and mutual respect. Members are expected
 - Be honest about their work and contributions.
 - Respect other people's work, privacy and personal information.
 - Avoid spam, plagiarism, harassment and misleading claims.
+- Read,understand and accept the privacy policy 
 
 ## About the initiative
 
