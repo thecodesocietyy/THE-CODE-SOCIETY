@@ -36,12 +36,15 @@
   <script defer src="/analytics.js"></script>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="/" aria-label="The Code Society home" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="38" height="38" style="width:38px;height:38px;object-fit:cover;border-radius:0"><span>The Code Society</span></a><nav class="navigation" aria-label="Main navigation">
-      <a href="/projects.html">Projects</a>
+<header class="site-header" id="top">
+    <a class="brand" href="/" aria-label="The Code Society home" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="38" height="38" style="width:38px;height:38px;object-fit:cover;border-radius:0"><span>The Code Society</span></a>
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="/projects.html" aria-current="page">Projects</a>
       <a href="/programs.html">Programs</a>
       <a href="/leaderboard.html">Leaderboard</a>
       <a class="register" href="/#roles">Join Now</a>
-    </nav></header>
+    </nav>
+  </header>
 <main class="page">
 <p class="eyebrow">THE CODE SOCIETY / PEOPLE</p>
 <h1>The people<br>behind <span>the build.</span></h1>
@@ -57,28 +60,37 @@
 <section class="team-section" aria-labelledby="marketing-ops-title"><div class="section-top"><span class="section-number">04</span><h2 id="marketing-ops-title">Marketing &amp; Business Operations</h2></div><article class="person"><p class="person-role">Marketing &amp; Business Operations</p><h3 class="person-name">Victor Issac</h3><a class="person-link" href="https://www.linkedin.com/in/victor-isaac-chintha-9b3b153a1/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></article></section>
 </main>
 
-<footer class="mobile-home-footer" aria-label="The Code Society footer">
-  <div class="mobile-footer-main">
-    <div class="mobile-footer-brand">
-      <a href="/" aria-label="The Code Society home"><img src="/assets/tcs-logo.webp" alt="" width="48" height="48"><span>THE CODE<br>SOCIETY<span class="mobile-footer-dot">.</span></span></a>
-      <p>Turning students into contributors.<br>Turning contributions into experience.</p>
-      <a class="mobile-footer-email" href="mailto:thecodesociety.in@gmail.com">thecodesociety.in@gmail.com <span>↗</span></a>
-    </div>
-    <div class="mobile-footer-column"><p>EXPLORE</p><a href="/projects.html">Projects</a><a href="/programs.html">Programs</a><a href="/leaderboard.html">Leaderboard</a><a href="/team.html">Our Team</a><a href="/join.html">Join</a><a href="/careers.html">Careers</a><a href="/volunteer.html">Volunteer</a><a href="/sponsor.html">Sponsor</a></div>
-    <div class="mobile-footer-column mobile-footer-socials"><p>FOLLOW THE BUILD</p><a href="https://www.linkedin.com/company/the-code-society-global/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a href="https://discord.gg/PMTh2PA7k" target="_blank" rel="noopener noreferrer">Discord <span>↗</span></a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a><a href="https://x.com/" target="_blank" rel="noopener noreferrer">X / Twitter <span>↗</span></a></div>
-  </div>
-  <div class="mobile-footer-bottom"><span>© 2026 The Code Society. Built by the community.</span><a href="#top">BACK TO TOP ↑</a></div>
-<div class="legal-footer-links" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:18px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font:11px/1.5 Arial,sans-serif"><a href="/privacy-policy.html" style="color:rgba(255,255,255,.72)">Privacy Policy</a><a href="/terms.html" style="color:rgba(255,255,255,.72)">Terms &amp; Conditions</a><a href="/security-policy.html" style="color:rgba(255,255,255,.72)">Security Policy</a><a href="#" data-analytics-preferences style="color:rgba(255,255,255,.72)">Cookie Preferences</a></div>
-</footer>
-<footer class="site-footer" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="30" height="30" style="width:30px;height:30px;object-fit:cover;border-radius:0"><span>© 2026 The Code Society. Built by the community.</span><a href="/">BACK TO HOME ↑</a><nav class="site-footer-nav" aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px">
-      <a href="/projects.html">Projects</a>
-      <a href="/programs.html">Programs</a>
-      <a href="/leaderboard.html">Leaderboard</a>
-      <a href="/team.html">Our Team</a>
-      <a href="/join.html">Join</a>
-      <a href="/careers.html">Careers</a>
-      <a href="/volunteer.html">Volunteer</a>
-      <a href="/sponsor.html">Sponsor</a>
-    </nav><div class="legal-footer-links" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:18px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font:11px/1.5 Arial,sans-serif"><a href="/privacy-policy.html" style="color:rgba(255,255,255,.72)">Privacy Policy</a><a href="/terms.html" style="color:rgba(255,255,255,.72)">Terms &amp; Conditions</a><a href="/security-policy.html" style="color:rgba(255,255,255,.72)">Security Policy</a><a href="#" data-analytics-preferences style="color:rgba(255,255,255,.72)">Cookie Preferences</a></div>
+<footer class="site-footer" id="footer">
+      <div class="footer-main">
+        <div class="footer-brand-block">
+          <a class="footer-brand" href="#" aria-label="The Code Society home" style="display:flex;align-items:center;gap:12px"><img src="/assets/tcs-logo.webp" alt="" width="48" height="48" style="width:48px;height:48px;object-fit:cover;border-radius:0"><span class="footer-brand-name">THE CODE<br>SOCIETY<span>.</span></span>
+          </a>
+          <p class="footer-motto">Turning students into contributors.<br>Turning contributions into experience.</p>
+          <a class="footer-email" href="mailto:thecodesociety.in@gmail.com">thecodesociety.in@gmail.com <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-column">
+          <p class="footer-label">EXPLORE</p>
+          <a href="/projects.html">Projects</a>
+          <a href="/programs.html">Programs</a>
+          <a href="/leaderboard.html">Leaderboard</a>
+          <a href="/team.html">Our Team</a>
+          <a href="/join.html">Join</a>
+          <a href="/careers.html">Careers</a>
+          <a href="/volunteer.html">Volunteer</a>
+          <a href="/sponsor.html">Sponsor</a>
+        </div>
+        <div class="footer-column footer-socials">
+          <p class="footer-label">FOLLOW THE BUILD</p>
+          <a href="https://www.linkedin.com/company/the-code-society-global/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+          <a href="https://discord.com/channels/1578061391926141072/1578214852151869502" target="_blank" rel="noopener noreferrer">Discord <span>↗</span></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
+          <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X / Twitter <span>↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footer-year">2026</span> The Code Society. Built by the community.</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </div>
+    <div class="legal-footer-links" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:18px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font:11px/1.5 Arial,sans-serif"><a href="/privacy-policy.html" style="color:rgba(255,255,255,.72)">Privacy Policy</a><a href="/terms.html" style="color:rgba(255,255,255,.72)">Terms &amp; Conditions</a><a href="/security-policy.html" style="color:rgba(255,255,255,.72)">Security Policy</a><a href="#" data-analytics-preferences style="color:rgba(255,255,255,.72)">Cookie Preferences</a></div>
 </footer>
 </body></html>
