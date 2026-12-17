@@ -151,6 +151,7 @@ export default async function handler(req, res) {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(15000),
       body: JSON.stringify({
         from: process.env.RESEND_FROM_EMAIL || 'The Code Society <onboarding@resend.dev>',
         to: [INBOX],
