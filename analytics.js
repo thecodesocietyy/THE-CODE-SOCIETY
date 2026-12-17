@@ -26,10 +26,12 @@
   };
 
   try {
-    if (localStorage.getItem(STORAGE_KEY) === 'accepted') {
+    const savedConsent = localStorage.getItem(STORAGE_KEY);
+    if (savedConsent === 'accepted') {
       loadAnalytics();
       return;
     }
+    if (savedConsent === 'rejected') return;
   } catch {}
 
   const banner = document.createElement('aside');
