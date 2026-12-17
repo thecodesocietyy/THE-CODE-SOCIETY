@@ -107,7 +107,7 @@ Keep contributions focused. Do not commit API keys, credentials, secrets or priv
 ## Contact and community
 
 - **Email:** [thecodesociety.in@gmail.com](mailto:thecodesociety.in@gmail.com)
-- **Website:** [thcodesociety.in](https://thcodesociety.in)
+- **Website:** [thcodesociety.in](https://thecodesociety.in)
 - **LinkedIn:** [The Code Society](https://www.linkedin.com/company/the-code-society-global/)
 - **Discord:** [Join the community](https://discord.gg/PMTh2PA7k)
 
