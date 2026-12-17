@@ -103,6 +103,6 @@ form.addEventListener('submit',async event=>{
   try{const response=await fetch(form.action,{method:'POST',body:new FormData(form)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Submission failed.');form.reset();status.textContent='Application submitted. Thank you for your interest in The Code Society.';status.className='status success';}
   catch(error){status.textContent=error.message||'We could not submit your application. Please try again.';status.className='status error';button.disabled=false;button.textContent='SUBMIT APPLICATION ↗';}
 });
-</script>>
+</script>
 </body>
 </html>
