@@ -66,7 +66,6 @@ function validateFields(type, fields) {
     return 'Invalid application type.';
   }
 
-  if (clean(fields.dataConsent) !== 'yes') return 'Consent is required to submit this application.';
   return null;
 }
 
