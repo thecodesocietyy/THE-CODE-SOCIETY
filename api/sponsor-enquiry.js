@@ -1,4 +1,4 @@
-import { enforceRateLimit } from './_lib/rate-limit.js';
+import { enforceRateLimit } from '../lib/rate-limit.js';
 
 const INBOX = 'thecodesociety.in@gmail.com';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
