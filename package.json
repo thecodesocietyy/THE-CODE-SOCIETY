@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js brand.js && node -e \"import('node:fs').then(fs=>{fs.mkdirSync('public',{recursive:true});for(const f of [\"index.html\",\"programs.html\",\"projects.html\",\"leaderboard.html\",\"join.html\",\"careers.html\",\"volunteer.html\",\"thank-you.html\",\"organize.html\",\"sponsor.html\",\"team.html\",\"privacy-policy.html\",\"terms.html\",\"security-policy.html\",\"404.html\",\"sitemap.xml\",\"robots.txt\",\"styles.css\",\"brand.js\",\"holomosaic.js\",\"analytics.js\"]){try{fs.copyFileSync(f,'public/'+f)}catch(e){if(e.code!=='ENOENT')throw e}}fs.mkdirSync('public/assets',{recursive:true});fs.copyFileSync('assets/tcs-logo.webp','public/assets/tcs-logo.webp');})\"",
+    "build": "node --check server.js brand.js && node -e \"import('node:fs').then(fs=>{fs.mkdirSync('public',{recursive:true});for(const f of ['index.html','programs.html','projects.html','leaderboard.html','join.html','careers.html','volunteer.html','thank-you.html','organize.html','sponsor.html','team.html','privacy-policy.html','terms.html','security-policy.html','404.html','sitemap.xml','robots.txt','styles.css','brand.js','holomosaic.js','analytics.js']){try{fs.copyFileSync(f,'public/'+f)}catch(e){if(e.code!=='ENOENT')throw e}}fs.mkdirSync('public/assets',{recursive:true});fs.copyFileSync('assets/tcs-logo.webp','public/assets/tcs-logo.webp');})\"",
     "lint": "node --check server.js brand.js"
   },
   "dependencies": {
