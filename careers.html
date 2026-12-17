@@ -37,6 +37,7 @@
 @media(max-width:420px){.mobile-footer-main{grid-template-columns:1fr;gap:34px}.mobile-footer-brand{grid-column:auto}}
 @media(min-width:721px){.mobile-home-footer{display:none!important}}
 </style>
+  <script defer src="/analytics.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -49,7 +50,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-      <a class="nav-link" href="/#about">About</a>
+      <a class="nav-link" href="/projects.html">Projects</a>
       <a class="nav-link" href="/programs.html">Programs</a>
       <a class="nav-link" href="/leaderboard.html">Leaderboard</a>
       <a class="nav-link register" href="/#roles">Join Now</a>
@@ -66,7 +67,7 @@
   </header>
 
   <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-    <a class="mobile-drawer-link" href="index.html#about">ABOUT <span>↗</span></a>
+    <a class="mobile-drawer-link" href="/projects.html">PROJECTS <span>↗</span></a>
     <a class="mobile-drawer-link" href="index.html#what-we-do">WHAT WE DO <span>↗</span></a>
     <a class="mobile-drawer-link" href="index.html#route">THE ROUTE <span>↗</span></a>
     <a class="mobile-drawer-link" href="index.html#campus-advocates">CAMPUS ADVOCATES <span>↗</span></a>
@@ -110,10 +111,8 @@
           </div>
         </aside>
 
-        <form class="form-card" action="https://formsubmit.co/thecodesociety.in@gmail.com" method="POST" enctype="multipart/form-data">
-          <input type="hidden" name="_subject" value="New application — The Code Society">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="thank-you.html">
+        <form id="careers-form" class="form-card" action="/api/application" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="formType" value="careers">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
           <div class="form-card-header">
@@ -132,6 +131,7 @@
               <input id="last" name="Last name" autocomplete="family-name" placeholder="Your last name" required>
             </div>
 
+            
             <div class="field">
               <label for="email">Email address <span class="required-star">*</span></label>
               <input id="email" type="email" name="Applicant email" autocomplete="email" placeholder="thecodesociety.in@gmail.com" required>
@@ -176,7 +176,7 @@
               <div id="resume-dropzone" class="file-dropzone">
                 <input id="resume" type="file" name="attachment" accept="application/pdf,.pdf" required>
                 <p id="resume-drop-title" class="file-dropzone-title">Select or drop your PDF resume</p>
-                <p class="file-dropzone-sub">PDF format only · Maximum file size: 10 MB</p>
+                <p class="file-dropzone-sub">PDF format only · Maximum file size: 3 MB</p>
               </div>
               <div id="resume-feedback" class="file-feedback" role="status" aria-live="polite"></div>
             </div>
@@ -212,10 +212,14 @@
             </div>
           </div>
 
+          <div class="field field-full" style="margin-top:20px">
+            <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.7"><input type="checkbox" name="dataConsent" value="yes" required style="margin-top:5px;flex:0 0 auto"> I have read the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>. I consent to The Code Society using my application information and resume and sharing them with relevant companies, sponsors and programme partners for recruitment, assessment, talent discovery and related opportunities.</label>
+          </div>
           <div class="form-submit-row">
             <button class="btn btn-monotone-elevated" type="submit">Submit application <span class="text-action-arrow" aria-hidden="true">↗</span></button>
-            <p class="form-privacy">Your application and attached resume will be sent directly to The Code Society recruitment inbox.</p>
+            <p class="form-privacy">Your application will be reviewed by The Code Society and may be shared with relevant opportunity partners as described in the Privacy Policy.</p>
           </div>
+          <p id="application-status" class="form-privacy" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -229,10 +233,11 @@
       <p>Turning students into contributors.<br>Turning contributions into experience.</p>
       <a class="mobile-footer-email" href="mailto:thecodesociety.in@gmail.com">thecodesociety.in@gmail.com <span>↗</span></a>
     </div>
-    <div class="mobile-footer-column"><p>EXPLORE</p><a href="/#about">About</a><a href="/programs.html">Programs</a><a href="/leaderboard.html">Leaderboard</a><a href="/team.html">Our Team</a><a href="/join.html">Join</a><a href="/careers.html">Careers</a><a href="/volunteer.html">Volunteer</a><a href="/sponsor.html">Sponsor</a></div>
+    <div class="mobile-footer-column"><p>EXPLORE</p><a href="/projects.html">Projects</a><a href="/programs.html">Programs</a><a href="/leaderboard.html">Leaderboard</a><a href="/team.html">Our Team</a><a href="/join.html">Join</a><a href="/careers.html">Careers</a><a href="/volunteer.html">Volunteer</a><a href="/sponsor.html">Sponsor</a></div>
     <div class="mobile-footer-column mobile-footer-socials"><p>FOLLOW THE BUILD</p><a href="https://www.linkedin.com/company/the-code-society-global/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a href="https://discord.gg/PMTh2PA7k" target="_blank" rel="noopener noreferrer">Discord <span>↗</span></a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a><a href="https://x.com/" target="_blank" rel="noopener noreferrer">X / Twitter <span>↗</span></a></div>
   </div>
   <div class="mobile-footer-bottom"><span>© 2026 The Code Society. Built by the community.</span><a href="#top">BACK TO TOP ↑</a></div>
+<div class="legal-footer-links" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:18px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font:11px/1.5 Arial,sans-serif"><a href="/privacy-policy.html" style="color:rgba(255,255,255,.72)">Privacy Policy</a><a href="/terms.html" style="color:rgba(255,255,255,.72)">Terms &amp; Conditions</a><a href="/security-policy.html" style="color:rgba(255,255,255,.72)">Security Policy</a><a href="#" data-analytics-preferences style="color:rgba(255,255,255,.72)">Cookie Preferences</a></div>
 </footer>
 <footer class="site-footer">
     <div class="container">
@@ -248,7 +253,7 @@
         <div>
           <h3 class="footer-col-title">Navigation</h3>
           <ul class="footer-nav">
-            <li><a href="/#about">About</a></li>
+            <li><a href="/projects.html">Projects</a></li>
             <li><a href="/programs.html">Programs</a></li>
             <li><a href="/leaderboard.html">Leaderboard</a></li>
             <li><a href="/team.html">Our Team</a></li>
@@ -272,6 +277,20 @@
         <span>Open Source · Collaboration · Real Experience</span>
       </div>
     </div>
-  </footer>
+  <div class="legal-footer-links" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:18px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font:11px/1.5 Arial,sans-serif"><a href="/privacy-policy.html" style="color:rgba(255,255,255,.72)">Privacy Policy</a><a href="/terms.html" style="color:rgba(255,255,255,.72)">Terms &amp; Conditions</a><a href="/security-policy.html" style="color:rgba(255,255,255,.72)">Security Policy</a><a href="#" data-analytics-preferences style="color:rgba(255,255,255,.72)">Cookie Preferences</a></div>
+</footer>
+<script>
+(() => {
+  const form=document.getElementById("careers-form"); if(!form) return;
+  const button=form.querySelector('button[type="submit"]'); const status=document.getElementById("application-status");
+  form.addEventListener("submit",async event=>{
+    event.preventDefault(); if(!form.reportValidity()) return;
+    const file=form.querySelector('input[type="file"]').files[0];
+    if(!file || file.size>3*1024*1024){status.textContent="Attach one PDF resume no larger than 3 MB.";return;}
+    button.disabled=true; status.textContent="Submitting securely…";
+    try{const response=await fetch(form.action,{method:"POST",body:new FormData(form)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||"Submission failed.");form.reset();status.textContent="Application received. The Code Society team will review it and contact you if there is a relevant next step.";}catch(error){status.textContent=error.message||"We could not submit your application. Please try again.";button.disabled=false;}
+  });
+})();
+</script>
 </body>
 </html>

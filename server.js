@@ -28,6 +28,10 @@ app.get('/', (_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+app.use((_req, res) => {
+  res.status(404).sendFile(path.join(__dirname, '404.html'));
+});
+
 if (!process.env.VERCEL) {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`The Code Society static server listening on http://0.0.0.0:${PORT}`);

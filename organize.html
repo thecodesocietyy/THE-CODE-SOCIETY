@@ -33,10 +33,11 @@
 @media(max-width:420px){.mobile-footer-main{grid-template-columns:1fr;gap:34px}.mobile-footer-brand{grid-column:auto}}
 @media(min-width:721px){.mobile-home-footer{display:none!important}}
 </style>
+  <script defer src="/analytics.js"></script>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="/" aria-label="The Code Society home" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="38" height="38" style="width:38px;height:38px;object-fit:cover;border-radius:0"><span>The Code Society</span></a><nav class="navigation" aria-label="Main navigation">
-      <a href="/#about">About</a>
+      <a href="/projects.html">Projects</a>
       <a href="/programs.html">Programs</a>
       <a href="/leaderboard.html">Leaderboard</a>
       <a class="register" href="/#roles">Join Now</a>
@@ -46,8 +47,8 @@
 <h1>Help us <span>build what’s next.</span></h1>
 <p class="intro">Have the skills, ideas, or drive to help run The Code Society? Tell us a little about yourself and the role you’d like to take on. We’ll review your application and reach out by email if we think you’re a great fit.</p>
 <section class="form-shell" aria-label="Organizer application">
-<form id="organizer-form" action="https://formsubmit.co/b9156933ba3cc9d22b59720c4cc6decf" method="POST" enctype="multipart/form-data">
-<input type="hidden" name="_subject" value="New organizer application | The Code Society"><input type="hidden" name="_next" value="https://thecodesociety.vercel.app/organize.html?submitted=1"><div class="honeypot" aria-hidden="true"><label>Leave this field empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<form id="organizer-form" action="/api/application" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="formType" value="organizer"><div class="honeypot" aria-hidden="true"><label>Leave this field empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <div class="form-grid">
 <div class="field"><label for="fullName">Full name <span class="required">*</span></label><input id="fullName" name="fullName" autocomplete="name" required maxlength="120" placeholder="Your full name"></div>
 <div class="field"><label for="email">Email ID <span class="required">*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="thecodesociety.in@gmail.com"></div>
@@ -58,9 +59,10 @@
 <div class="field"><label for="linkedin">LinkedIn profile link <span class="required">*</span></label><input id="linkedin" name="linkedin" type="url" required maxlength="500" placeholder="https://linkedin.com/in/yourprofile"></div>
 <div class="field"><label for="portfolio">Portfolio link <span style="color:rgba(255,255,255,.4)">(optional)</span></label><input id="portfolio" name="portfolio" type="url" maxlength="500" placeholder="https://yourportfolio.com"></div>
 <div class="field full"><label for="role">Which role(s) could you take on? <span class="required">*</span></label><select id="role" name="role" required><option value="" disabled selected>Select a role</option><option>Social Media Manager</option><option>Marketing Manager</option><option>Project and Operations Team</option></select></div>
-<div class="field full"><label for="resume">Resume upload <span class="required">*</span></label><div class="upload"><input id="resume" name="attachment" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required></div><p class="hint">PDF, DOC, or DOCX. Maximum file size: 8 MB.</p></div>
+<div class="field full"><label for="resume">Resume upload <span class="required">*</span></label><div class="upload"><input id="resume" name="attachment" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required></div><p class="hint">PDF, DOC, or DOCX. Maximum file size: 3 MB.</p></div>
 <div class="field full"><label for="fit">Tell us a bit about how you’re a good fit for this role. <span class="required">*</span></label><textarea id="fit" name="fit" required minlength="30" maxlength="4000" placeholder="Share relevant skills, experience, ideas, or what you’d bring to the team..."></textarea></div>
 </div>
+<div class="field full" style="margin-top:18px"><label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.7"><input type="checkbox" name="dataConsent" value="yes" required style="margin-top:5px;flex:0 0 auto"> I have read the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>. I consent to The Code Society using my application information and resume and sharing them with relevant companies, sponsors and programme partners for recruitment, assessment, talent discovery and related opportunities.</label></div>
 <div class="submit-row"><button class="submit" id="submit-button" type="submit">SUBMIT APPLICATION ↗</button><p class="closing-note">We’ll contact you through email if we think you’re a great fit.</p></div>
 <p class="status" id="form-status" role="status" aria-live="polite"></p>
 </form>
@@ -74,13 +76,14 @@
       <p>Turning students into contributors.<br>Turning contributions into experience.</p>
       <a class="mobile-footer-email" href="mailto:thecodesociety.in@gmail.com">thecodesociety.in@gmail.com <span>↗</span></a>
     </div>
-    <div class="mobile-footer-column"><p>EXPLORE</p><a href="/#about">About</a><a href="/programs.html">Programs</a><a href="/leaderboard.html">Leaderboard</a><a href="/team.html">Our Team</a><a href="/join.html">Join</a><a href="/careers.html">Careers</a><a href="/volunteer.html">Volunteer</a><a href="/sponsor.html">Sponsor</a></div>
+    <div class="mobile-footer-column"><p>EXPLORE</p><a href="/projects.html">Projects</a><a href="/programs.html">Programs</a><a href="/leaderboard.html">Leaderboard</a><a href="/team.html">Our Team</a><a href="/join.html">Join</a><a href="/careers.html">Careers</a><a href="/volunteer.html">Volunteer</a><a href="/sponsor.html">Sponsor</a></div>
     <div class="mobile-footer-column mobile-footer-socials"><p>FOLLOW THE BUILD</p><a href="https://www.linkedin.com/company/the-code-society-global/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a href="https://discord.gg/PMTh2PA7k" target="_blank" rel="noopener noreferrer">Discord <span>↗</span></a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a><a href="https://x.com/" target="_blank" rel="noopener noreferrer">X / Twitter <span>↗</span></a></div>
   </div>
   <div class="mobile-footer-bottom"><span>© 2026 The Code Society. Built by the community.</span><a href="#top">BACK TO TOP ↑</a></div>
+<div class="legal-footer-links" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:18px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font:11px/1.5 Arial,sans-serif"><a href="/privacy-policy.html" style="color:rgba(255,255,255,.72)">Privacy Policy</a><a href="/terms.html" style="color:rgba(255,255,255,.72)">Terms &amp; Conditions</a><a href="/security-policy.html" style="color:rgba(255,255,255,.72)">Security Policy</a><a href="#" data-analytics-preferences style="color:rgba(255,255,255,.72)">Cookie Preferences</a></div>
 </footer>
 <footer class="site-footer" style="display:flex;align-items:center;gap:10px"><img src="/assets/tcs-logo.webp" alt="" width="30" height="30" style="width:30px;height:30px;object-fit:cover;border-radius:0"><span>© 2026 The Code Society. Built by the community.</span><a href="/">BACK TO HOME ↑</a><nav class="site-footer-nav" aria-label="Footer navigation" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px">
-      <a href="/#about">About</a>
+      <a href="/projects.html">Projects</a>
       <a href="/programs.html">Programs</a>
       <a href="/leaderboard.html">Leaderboard</a>
       <a href="/team.html">Our Team</a>
@@ -88,11 +91,18 @@
       <a href="/careers.html">Careers</a>
       <a href="/volunteer.html">Volunteer</a>
       <a href="/sponsor.html">Sponsor</a>
-    </nav></footer>
+    </nav><div class="legal-footer-links" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:18px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font:11px/1.5 Arial,sans-serif"><a href="/privacy-policy.html" style="color:rgba(255,255,255,.72)">Privacy Policy</a><a href="/terms.html" style="color:rgba(255,255,255,.72)">Terms &amp; Conditions</a><a href="/security-policy.html" style="color:rgba(255,255,255,.72)">Security Policy</a><a href="#" data-analytics-preferences style="color:rgba(255,255,255,.72)">Cookie Preferences</a></div>
+</footer>
 <script>
 const form=document.getElementById('organizer-form'),button=document.getElementById('submit-button'),status=document.getElementById('form-status');
-form.addEventListener('submit',event=>{const file=document.getElementById('resume').files[0];if(file&&file.size>8*1024*1024){event.preventDefault();status.textContent='Your resume is larger than 8 MB. Please upload a smaller file.';status.className='status error';return;}button.disabled=true;button.textContent='SENDING APPLICATION…';});
-if(new URLSearchParams(window.location.search).get('submitted')==='1'){status.textContent='Application submitted. Thank you for your interest in The Code Society.';status.className='status success';window.history.replaceState({},document.title,window.location.pathname);}
-</script>>
+form.addEventListener('submit',async event=>{
+  event.preventDefault();if(!form.reportValidity())return;
+  const file=document.getElementById('resume').files[0];
+  if(!file||file.size>3*1024*1024){status.textContent='Attach one PDF, DOC, or DOCX resume no larger than 3 MB.';status.className='status error';return;}
+  button.disabled=true;button.textContent='SENDING APPLICATION…';status.textContent='Submitting securely…';
+  try{const response=await fetch(form.action,{method:'POST',body:new FormData(form)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Submission failed.');form.reset();status.textContent='Application submitted. Thank you for your interest in The Code Society.';status.className='status success';}
+  catch(error){status.textContent=error.message||'We could not submit your application. Please try again.';status.className='status error';button.disabled=false;button.textContent='SUBMIT APPLICATION ↗';}
+});
+</script>
 </body>
 </html>
