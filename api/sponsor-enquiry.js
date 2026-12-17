@@ -75,7 +75,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         from: process.env.RESEND_FROM_EMAIL || 'The Code Society <onboarding@resend.dev>',
         to: [INBOX],
-        subject: 'Sponsorship enquiry: ' + name,
+        subject: 'New sponsorship enquiry — The Code Society',
         reply_to: email,
         html
       })
