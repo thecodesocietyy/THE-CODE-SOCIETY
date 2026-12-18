@@ -90,6 +90,12 @@ Our community is built on collaboration and mutual respect. Members are expected
 The Code Society currently operates as a **student-led, unregistered initiative**. We are working towards building a sustainable open-source community.
 Program participation does not by itself constitute university enrolment, academic credit, a degree or an accredited qualification. Any certificate or recognition is subject to the relevant program's stated criteria.
 
+## License and use
+
+This repository is **proprietary — all rights reserved**. Public visibility on GitHub does not grant permission to use, copy, modify, distribute or reuse this code. See the [LICENSE](LICENSE) file for the full terms.
+
+Suggestions and improvements are welcome through GitHub issues and pull requests. Submitting a pull request does not give the public a license to use this code; contributions may be reviewed and, if accepted, incorporated into this project under the terms described in the LICENSE file. Third-party components remain subject to their own licenses.
+
 ## Contributing to this repository
 
 This repository contains the public-facing website and related code for The Code Society.
