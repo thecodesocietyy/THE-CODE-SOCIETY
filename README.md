@@ -92,9 +92,11 @@ Program participation does not by itself constitute university enrolment, academ
 
 ## License and use
 
-This repository is **proprietary — all rights reserved**. Public visibility on GitHub does not grant permission to use, copy, modify, distribute or reuse this code. See the [LICENSE](LICENSE) file for the full terms.
+The source code in this repository is licensed under the **Apache License, Version 2.0**. You may use, reproduce, modify and distribute the code, including for commercial purposes, subject to the conditions in the [LICENSE](LICENSE) file.
 
-Suggestions and improvements are welcome through GitHub issues and pull requests. Submitting a pull request does not give the public a license to use this code; contributions may be reviewed and, if accepted, incorporated into this project under the terms described in the LICENSE file. Third-party components remain subject to their own licenses.
+In particular, redistributed copies and derivative works must include a copy of the license, modified files must carry prominent notices of changes, and applicable copyright, patent, trademark and attribution notices must be retained. The license also includes an express patent grant and patent-litigation termination provision.
+
+The Apache License does **not** grant permission to use The Code Society's name, logo, brand assets or other trademarks except as allowed under its trademark clause. Third-party components, assets and dependencies may have separate license terms; check their notices before using them.
 
 ## Contributing to this repository
 
