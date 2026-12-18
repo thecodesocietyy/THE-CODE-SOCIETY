@@ -33,7 +33,7 @@ The Code Society runs two annual contribution seasons:
 | **Summer of Code Society (SoCS)** | May – July |
 | **Winter of Code Society (WoCS)** | December – February |
 
-Each season follows a structured **45-day contribution cycle**. Contributors explore the available projects and choose where they want to contribute; they are not assigned a project by default. Project-specific instructions, timelines and participation updates are shared through the website and community channels.
+Each season follows a structured **60-day contribution cycle**. Contributors explore the available projects and choose where they want to contribute; they are not assigned a project by default. Project-specific instructions, timelines and participation updates are shared through the website and community channels.
 
 ## How participation works
 
@@ -107,12 +107,19 @@ Keep contributions focused. Do not commit API keys, credentials, secrets or priv
 
 ## Contact and community
 
-- **Email:** [thecodesociety.in@gmail.com](mailto:thecodesociety.in@gmail.com)
-- **Website:** [thcodesociety.in](https://thecodesociety.in)
-- **LinkedIn:** [The Code Society](https://www.linkedin.com/company/the-code-society-global/)
-- **Discord:** [Join the community](https://discord.gg/PMTh2PA7k)
+Stay connected with The Code Society through our official channels:
 
-For general questions, partnerships or sponsorship enquiries, contact us by email.
+| Channel | Link |
+| --- | --- |
+| **Website** | [thecodesociety.in](https://thecodesociety.in) |
+| **Email** | [thecodesociety.in@gmail.com](mailto:thecodesociety.in@gmail.com) |
+| **Discord** | [Join our Discord community](https://discord.gg/zFfAfRHzRz) |
+| **WhatsApp** | [Join our WhatsApp community](https://chat.whatsapp.com/IDZ4rtR7d5y9g9FIklRnsl) |
+| **Instagram** | [@thecodesociety.official](https://www.instagram.com/thecodesociety.official/) |
+| **X** | [@thecodesoc](https://x.com/thecodesoc) |
+| **LinkedIn** | [The Code Society](https://www.linkedin.com/company/the-code-society-global/) |
+
+For general questions, partnerships or sponsorship enquiries, contact us by email. Follow our social channels for program announcements, community updates and opportunities.
 
 ---
 
