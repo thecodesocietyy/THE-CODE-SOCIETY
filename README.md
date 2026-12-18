@@ -87,8 +87,7 @@ Our community is built on collaboration and mutual respect. Members are expected
 
 ## About the initiative
 
-The Code Society currently operates as a **student-led, unregistered initiative**. We are working towards building a sustainable open-source community, with a longer-term direction of establishing a not-for-profit organisational structure. Until formal registration is completed, The Code Society should not be represented as a registered company or Section 8 company.
-
+The Code Society currently operates as a **student-led, unregistered initiative**. We are working towards building a sustainable open-source community.
 Program participation does not by itself constitute university enrolment, academic credit, a degree or an accredited qualification. Any certificate or recognition is subject to the relevant program's stated criteria.
 
 ## Contributing to this repository
