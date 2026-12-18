@@ -34,3 +34,11 @@ Thumbs.db
 # Temporary uploads
 tmp/
 uploads/
+
+# Generated static build output
+public/*.html
+public/*.js
+public/*.css
+public/*.xml
+public/*.txt
+public/node_modules/
