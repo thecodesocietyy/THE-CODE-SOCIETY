@@ -194,11 +194,16 @@
     .projects-heading h1 { margin: 0; color: #fff; font-size: clamp(46px, 8vw, 88px); line-height: .94; letter-spacing: -.075em; }
     .projects-heading h1 span { color: #ed2929; }
     .projects-intro { max-width: 650px; margin: 22px 0 0; color: rgba(255,255,255,.58); font-size: 15px; line-height: 1.8; }
-    .project-filters { display:grid; grid-template-columns:minmax(220px,1.5fr) minmax(190px,.8fr); gap:12px; margin:0 0 26px; }
+    .project-filters { display:grid; grid-template-columns:minmax(220px,1.5fr) minmax(190px,.8fr); gap:12px; margin:0 0 26px; align-items:start; }
     .project-filters input,.project-filters select { width:100%; min-height:50px; padding:0 16px; color:#fff; background:#0b0b0b; border:1px solid rgba(255,255,255,.18); border-radius:0; outline:none; font:13px Arial,sans-serif; }
     .project-filters input:focus,.project-filters select:focus { border-color:#ed2929; }
     .project-filters input::placeholder { color:rgba(255,255,255,.42); }
     .project-filters select option { color:#fff; background:#090909; }
+    .difficulty-filter { grid-column:1/-1; margin:0; padding:15px 16px; border:1px solid rgba(255,255,255,.14); background:#0b0b0b; }
+    .difficulty-filter legend { padding:0 8px; color:#ed2929; font:10px monospace; letter-spacing:.16em; text-transform:uppercase; }
+    .difficulty-options { display:flex; flex-wrap:wrap; gap:12px 24px; }
+    .difficulty-options label { display:inline-flex; align-items:center; gap:9px; color:rgba(255,255,255,.78); font-size:13px; cursor:pointer; }
+    .difficulty-options input { width:16px; min-height:16px; height:16px; margin:0; accent-color:#ed2929; cursor:pointer; }
     .filter-caption { grid-column:1/-1; margin:0; color:rgba(255,255,255,.42); font:10px monospace; letter-spacing:.12em; text-transform:uppercase; }
     .projects-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:stretch; }
     .project-card { min-width:0; display:flex; flex-direction:column; padding:clamp(22px,2.4vw,32px); background:linear-gradient(145deg,#111,#070707 72%); border:1px solid rgba(255,255,255,.14); transition:border-color .2s ease,transform .2s ease; }
@@ -437,7 +442,15 @@
       <select id="technology-filter" aria-label="Filter by technology">
         <option value="">ALL TECHNOLOGIES</option>
       </select>
-      <p class="filter-caption">Search projects, admins or narrow the directory by technology</p>
+      <fieldset class="difficulty-filter">
+        <legend>Filter by difficulty</legend>
+        <div class="difficulty-options">
+          <label><input type="checkbox" name="difficulty" value="easy"> Beginner Friendly</label>
+          <label><input type="checkbox" name="difficulty" value="intermediate"> Intermediate</label>
+          <label><input type="checkbox" name="difficulty" value="hard"> Advanced</label>
+        </div>
+      </fieldset>
+      <p class="filter-caption">Search projects, admins, technologies or select multiple difficulty levels</p>
     </section>
     <section class="projects-grid" id="projects-grid" aria-label="Open-source projects">
       <article class="project-card" data-level="intermediate">
@@ -506,6 +519,7 @@
       (() => {
         const search = document.getElementById('project-search');
         const technology = document.getElementById('technology-filter');
+        const difficultyFilters = [...document.querySelectorAll('input[name="difficulty"]')];
         const cards = [...document.querySelectorAll('.project-card')];
         const emptyState = document.getElementById('no-projects');
         const technologies = [...new Set(cards.flatMap(card =>
@@ -520,6 +534,7 @@
         function filterProjects() {
           const query = search.value.trim().toLowerCase();
           const selectedTechnology = technology.value;
+          const selectedDifficulties = difficultyFilters.filter(input => input.checked).map(input => input.value);
           let visible = 0;
           cards.forEach(card => {
             const name = card.querySelector('h2')?.textContent.toLowerCase() || '';
@@ -528,7 +543,8 @@
             const tech = [...card.querySelectorAll('.technology-list li')].map(item => item.textContent.trim().toLowerCase());
             const matchesSearch = !query || name.includes(query) || admin.includes(query) || description.includes(query);
             const matchesTechnology = !selectedTechnology || tech.includes(selectedTechnology);
-            const show = matchesSearch && matchesTechnology;
+            const matchesDifficulty = selectedDifficulties.length === 0 || selectedDifficulties.includes(card.dataset.level);
+            const show = matchesSearch && matchesTechnology && matchesDifficulty;
             card.hidden = !show;
             if (show) visible++;
           });
@@ -536,6 +552,7 @@
         }
         search.addEventListener('input', filterProjects);
         technology.addEventListener('change', filterProjects);
+        difficultyFilters.forEach(input => input.addEventListener('change', filterProjects));
       })();
     </script>
   </main>
