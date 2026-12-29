@@ -110,6 +110,26 @@
       .search-wrap{width:100%}
       .table-footer{align-items:flex-start;flex-direction:column}
     }
+
+    .profile-trigger{cursor:pointer}
+    .profile-trigger:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+    .avatar-img{width:30px;height:30px;object-fit:cover;border:1px solid rgba(237,41,41,.45)}
+    .profile-backdrop{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.58);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px}
+    .profile-popover{position:relative;width:min(420px,100%);max-height:min(80vh,620px);overflow:auto;border:1px solid rgba(237,41,41,.5);background:#090909;box-shadow:0 24px 90px rgba(0,0,0,.7);padding:26px}
+    .profile-close{position:absolute;right:16px;top:14px;border:1px solid var(--line);background:transparent;color:#fff;width:32px;height:32px;cursor:pointer}
+    .profile-head{display:flex;align-items:center;gap:14px;padding:4px 36px 20px 0;border-bottom:1px solid var(--line)}
+    .profile-head img{width:58px;height:58px;border-radius:50%;border:1px solid rgba(237,41,41,.55)}
+    .profile-name{margin:0;font-size:19px;font-weight:800;letter-spacing:-.04em}
+    .profile-handle{margin:5px 0 0;color:var(--muted);font-size:12px}
+    .profile-rank{margin:18px 0;color:var(--red);font:11px monospace;letter-spacing:.12em}
+    .profile-section-label{margin:22px 0 10px;color:rgba(255,255,255,.48);font:10px monospace;letter-spacing:.14em;text-transform:uppercase}
+    .profile-pr{padding:15px;border:1px solid var(--line);background:#050505}
+    .profile-pr-title{margin:0;color:#fff;font-size:13px;font-weight:700;line-height:1.5}
+    .profile-pr-meta{margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+    .profile-level{display:inline-block;margin-top:12px;padding:6px 9px;border:1px solid rgba(237,41,41,.4);color:#ff7777;font:10px monospace;letter-spacing:.08em;text-transform:uppercase}
+    .profile-pr-link{display:inline-block;margin-top:14px;color:#fff;font-size:11px;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:4px}
+    @media(max-width:480px){.profile-popover{padding:21px}}
+
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
   </style>
   <link rel="icon" type="image/webp" href="/assets/tcs-logo.webp">
@@ -401,10 +421,27 @@
 </footer>
 
   <script>
-    // Populate these arrays from the verified cohort data source when it is connected.
-    // Do not add unverified or illustrative names to the public rankings.
+    // Verified merged contribution: VISOR PR #76 by @ashokwebs.
+    // The GitHub profile endpoint supplies the current display name and avatar at runtime.
     const leaderboardData = {
-      contributors: [],
+      contributors: [{
+        name: 'ashokwebs',
+        username: 'ashokwebs',
+        avatar: 'https://avatars.githubusercontent.com/u/225555565?v=4',
+        github: 'https://github.com/ashokwebs',
+        college: '—',
+        mergedPRs: 1,
+        reviews: 0,
+        points: 5,
+        prs: [{
+          project: 'VISOR',
+          number: 76,
+          title: 'test: add backend unit tests',
+          level: 'Intermediate',
+          points: 5,
+          url: 'https://github.com/AnjaniBeesu/VISOR/pull/76'
+        }]
+      }],
       projects: [],
       advocates: []
     };
@@ -463,6 +500,10 @@
         .sort((a, b) => Number(b[config[activeCategory].scoreKey] || 0) - Number(a[config[activeCategory].scoreKey] || 0));
     }
 
+    function profileTrigger(entry, content, extraClass = '') {
+      return '<button type="button" class="profile-trigger ' + extraClass + '" data-user-profile="' + escapeHTML(entry.username || '') + '" aria-label="View ' + escapeHTML(entry.name) + ' contribution details">' + content + '</button>';
+    }
+
     function renderPodium(entries) {
       const top = entries.slice(0, 5);
       const positions = [
@@ -474,7 +515,9 @@
         const name = entry ? escapeHTML(entry.name) : 'Awaiting rankings';
         const meta = entry ? escapeHTML(entry[config[activeCategory].secondaryKey] || '') : label;
         const score = entry ? (Number(entry.points || 0).toLocaleString() + ' POINTS') : '—';
-        return '<article class="podium-card ' + className + (entry ? '' : ' podium-empty') + '"><span class="rank-number">0' + rank + '</span><div class="medal">' + medal + '</div><p class="podium-name">' + name + '</p><p class="podium-meta">' + meta + '</p><span class="podium-score">' + score + '</span></article>';
+        const avatar = entry && entry.avatar ? '<img src="' + escapeHTML(entry.avatar) + '" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:50%;margin-bottom:14px;border:1px solid rgba(237,41,41,.45)">' : '<div class="medal">' + medal + '</div>';
+        const content = '<span class="rank-number">0' + rank + '</span>' + avatar + '<p class="podium-name">' + name + '</p><p class="podium-meta">' + meta + '</p><span class="podium-score">' + score + '</span>';
+        return entry && entry.username ? '<article class="podium-card ' + className + '">' + profileTrigger(entry, content, 'podium-profile-button') + '</article>' : '<article class="podium-card ' + className + (entry ? '' : ' podium-empty') + '">' + content + '</article>';
       }).join('');
 
       honourary.innerHTML = [4, 5].map((rank) => {
@@ -501,7 +544,9 @@
           const name = escapeHTML(entry.name || 'Unnamed');
           const sub = escapeHTML(entry[settings.secondaryKey] || '');
           const metrics = settings.metrics.map(([label, key]) => '<td class="' + (key === 'points' ? 'score' : '') + '">' + escapeHTML(Number(entry[key] || 0).toLocaleString()) + '</td>').join('');
-          return '<tr><td class="rank-cell">#' + String(rank).padStart(2, '0') + '</td><td><div class="person-cell"><span class="avatar">' + escapeHTML(initials(entry.name)) + '</span><div class="person-name">' + name + '</div></div></td><td>' + sub + '</td>' + metrics + '</tr>';
+          const avatar = entry.avatar ? '<img class="avatar-img" src="' + escapeHTML(entry.avatar) + '" alt="">' : '<span class="avatar">' + escapeHTML(initials(entry.name)) + '</span>';
+          const person = entry.username ? profileTrigger(entry, avatar + '<span class="person-name">' + name + '</span>', 'person-cell') : '<div class="person-cell">' + avatar + '<span class="person-name">' + name + '</span></div>';
+          return '<tr><td class="rank-cell">#' + String(rank).padStart(2, '0') + '</td><td>' + person + '</td><td>' + sub + '</td>' + metrics + '</tr>';
         }).join('');
       }
 
@@ -512,6 +557,48 @@
       previousButton.disabled = currentPage <= 1;
       nextButton.disabled = currentPage >= totalPages;
     }
+
+    function openContributorProfile(username) {
+      const entry = leaderboardData.contributors.find((person) => person.username === username);
+      if (!entry) return;
+      const prs = (entry.prs || []).filter((pr) => pr.merged !== false);
+      const backdrop = document.createElement('div');
+      backdrop.className = 'profile-backdrop';
+      backdrop.setAttribute('role', 'presentation');
+      backdrop.innerHTML = '<section class="profile-popover" role="dialog" aria-modal="true" aria-label="' + escapeHTML(entry.name) + ' GitHub contributions">' +
+        '<button type="button" class="profile-close" aria-label="Close profile">×</button>' +
+        '<div class="profile-head"><img src="' + escapeHTML(entry.avatar) + '" alt=""><div><h2 class="profile-name">' + escapeHTML(entry.name) + '</h2><p class="profile-handle">@' + escapeHTML(entry.username) + '</p></div></div>' +
+        '<p class="profile-rank">RANK #1 · ' + Number(entry.points || 0).toLocaleString() + ' POINTS</p>' +
+        '<p class="profile-section-label">Merged pull requests · ' + prs.length + '</p>' +
+        prs.map((pr) => '<article class="profile-pr"><h3 class="profile-pr-title">' + escapeHTML(pr.project) + ' · #' + Number(pr.number) + ' — ' + escapeHTML(pr.title) + '</h3><p class="profile-pr-meta">Status: Merged · ' + Number(pr.points || 0) + ' points</p><span class="profile-level">' + escapeHTML(pr.level) + '</span><br><a class="profile-pr-link" href="' + escapeHTML(pr.url) + '" target="_blank" rel="noopener noreferrer">View merged PR ↗</a></article>').join('') +
+        '<a class="profile-pr-link" href="' + escapeHTML(entry.github) + '" target="_blank" rel="noopener noreferrer">Open GitHub profile ↗</a></section>';
+      const close = () => backdrop.remove();
+      backdrop.addEventListener('click', (event) => { if (event.target === backdrop) close(); });
+      backdrop.querySelector('.profile-close').addEventListener('click', close);
+      document.addEventListener('keydown', function esc(event) {
+        if (event.key === 'Escape') { close(); document.removeEventListener('keydown', esc); }
+      });
+      document.body.appendChild(backdrop);
+      backdrop.querySelector('.profile-close').focus();
+    }
+
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-user-profile]');
+      if (trigger) openContributorProfile(trigger.dataset.userProfile);
+    });
+
+    // Resolve the live GitHub display name/avatar without making leaderboard rendering depend on the request.
+    fetch('https://api.github.com/users/ashokwebs')
+      .then((response) => response.ok ? response.json() : null)
+      .then((profile) => {
+        if (!profile) return;
+        const contributor = leaderboardData.contributors[0];
+        contributor.name = profile.name || profile.login || contributor.name;
+        contributor.avatar = profile.avatar_url || contributor.avatar;
+        contributor.github = profile.html_url || contributor.github;
+        render();
+      })
+      .catch(() => {});
 
     function render() {
       const entries = getEntries();
